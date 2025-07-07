@@ -17,7 +17,7 @@ for filename in os.listdir(data_dir):
             data = json.load(f)
             singer = data.get('singername', '')
             img = data.get('img', '')
-            is_missing = (not img) or img.strip() == 'img/default.jpg'
+            is_missing = img.strip() == 'img/default.jpg'
             records.append({
                 'singer': singer,
                 'missing_cover': int(is_missing)
