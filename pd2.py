@@ -5,7 +5,7 @@ import jieba
 from wordcloud import WordCloud
 import matplotlib.pyplot as plt
 
-
+#这里的词云确实受到了AI的指导。
 data_dir = './data'
 song_files = [f for f in os.listdir(data_dir) if f.startswith('song_') and f.endswith('.json')]
 
