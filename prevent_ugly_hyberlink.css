@@ -28,12 +28,12 @@ a:hover {
 .song-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 16px;
+    gap: 20px;
     margin-top: 20px;
 }
 
 .song-item {
-    width: calc (20% - 12px);
+    width: calc(20% - 20px);
     box-sizing: border-box;
     text-align: center;
     font-family: "微软雅黑", sans-serif;
@@ -45,6 +45,7 @@ a:hover {
     border-radius: 10px;
     transition: transform 0.2s ease;
 }
+
 
 .song-item:hover img {
     transform: scale(1.05);
