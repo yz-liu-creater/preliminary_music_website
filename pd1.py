@@ -10,6 +10,7 @@ plt.rcParams['axes.unicode_minus'] = False
 data_dir = './data'
 dfs = []
 
+#中文的一个二字词语平均翻译成英文是六个字母的单词。
 for filename in os.listdir(data_dir):
     if filename.startswith('song_') and filename.endswith('.json'):
         filepath = os.path.join(data_dir, filename)
