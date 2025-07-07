@@ -1,0 +1,48 @@
+{%load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Singer list</title>
+    <meta charset = "UTF-8">
+    <link rel = "stylesheet" type = "text/css" href = "{% static 'prevent_ugly_hyberlink.css' %}">
+
+</head>
+<body>
+    <h1>Singer list</h1>
+    <ul>
+    {% for singer in page_obj %}
+        <li>
+            <a href = "{% url 'singer-detail' singer.name %}">
+                <h3>{{ singer.name }}</h3>
+            </a>
+        </li>
+    {% endfor %}
+    </ul>
+    <div>
+        {% if page_obj.has_previous %}
+            <a href = "?page=1">首页</a>
+            <a href = "?page={{ page_obj.previous_page_number }}">上一页</a>
+        {% endif %}
+        {% for num in page_obj.paginator.page_range %}
+            {% if num == page_obj.number %}
+                <strong>{{ num }}</strong>
+            {% else %}
+                <a href="?page={{ num }}">{{ num }}</a>
+            {% endif %}
+        {% endfor %}
+        {% if page_obj.has_next %}
+            <a href = "?page={{ page_obj.next_page_number }}">下一页</a>
+            <a href = "?page={{ page_obj.paginator.num_pages }}">尾页</a>
+        {% endif %}
+    <div>
+        <form method = "get">
+            <label for = "page">jump to: </label>
+            <input type = "number" name = "page" min = "1" max = "{{ page_obj.paginator.num_pages }}">
+            <input type = "submit" value ="jump">
+        </form>
+    </div>
+    <div style = "text-align: center; margin-top: 50px;">
+    <a href = "{% url 'home' %}">回到主页</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,46 @@
+{%load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ singer.name }} - detail</title>
+    <meta charset = "UTF-8">
+    <link rel = "stylesheet" type = "text/css" href = "{% static 'prevent_ugly_hyberlink.css' %}">
+
+</head>
+<body>
+    <h1>{{ singer.name }}</h1>
+
+    {% if singer.img %}
+        <img src = "{{ singer.img.url }}" alt = "{{ singer.name }}" width = "200">
+    {% endif %}
+
+    <p>introduction:{{ singer.intro }}</p>
+
+    {% if singer.url %}
+        <p>singer's website:
+            <a href = "{{ singer.url }}" target = "_blank">{{ singer.url }}</a>
+        </p>
+    {% endif %}
+
+    <hr>
+
+    <h2>Song List</h2>
+<div class = "song-list">
+    {% for song in songs %}
+        <div class = "song-item">
+            <a href = "{% url 'song-detail' song.name %}">
+                {% if song.img %}
+                    <img src = "{{ song.img.url }}" alt = "{{ song.name }}">
+                {% endif %}
+                <p>{{ song.name }}</p>
+            </a>
+        </div>
+    {% endfor %}
+    </div>
+    <p><a href = "{% url 'singer-list' %}">return list</a></p>
+    <div style = "text-align: center; margin-top: 50px;">
+    <a href = "{% url 'home' %}">回到主页</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,55 @@
+{%load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ song.name }} - 歌曲详情</title>
+    <meta charset = "UTF-8">
+    <link rel = "stylesheet" type = "text/css" href = "{% static 'prevent_ugly_hyberlink.css' %}">
+
+</head>
+<body>
+    <h1>{{ song.name }}</h1>
+
+    <p>singer:<a href = "{% url 'singer-detail' song.singer.name %}">{{ song.singer.name }}</a></p>
+
+    {% if song.img %}
+        <img src = "{{ song.img.url }}" alt = "{{ song.name }}" width = "300">
+    {% endif %}
+
+    {% if song.url %}
+        <p>原始链接：<a href = "{{ song.url }}" target = "_blank">{{ song.url }}</a></p>
+    {% endif %}
+
+    {% if song.lyrics %}
+        <h2 style = "text-align: center;">lyrics:</h2>
+        <pre style = "text-align: center;" class = "lyrics">{{ song.lyrics }}</pre>
+    {% endif %}
+    <hr>
+    <h3>comment</h3>
+    <ul>
+        {% for comment in comments %}
+            <li>
+                <strong>{{ comment.created_at|date:"Y-m-d H:i" }}</strong>: {{ comment.content }}
+                <form method = "post" action = "{% url 'comment-delete' song.name comment.id %}" style="display:inline;">
+                    {% csrf_token %}
+                    <button type = "submit">delete</button>
+                </form>
+            </li>
+        {% empty %}
+            <li>no comment</li>
+        {% endfor %}
+    </ul>
+
+    <hr>
+    <form method = "post">
+        {% csrf_token %}
+        <label for = "comment">write comment:</label><br>
+        <textarea name = "comment" id = "comment" cols = "60" rows = "3" required></textarea><br>
+        <button type = "submit">upload</button>
+    </form>
+    <p><a href = "{% url 'singer-detail' song.singer.name %}">to singer detail</a></p>
+    <div style = "text-align: center; margin-top: 50px;">
+    <a href = "{% url 'home' %}">回到主页</a>
+    </div>
+</body>
+</html>

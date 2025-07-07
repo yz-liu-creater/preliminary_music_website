@@ -1,0 +1,85 @@
+<style>
+    .search-results {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.search-item {
+  width: calc(20% - 15px); /* 五个平分 */
+  text-align: center;
+  font-family: "微软雅黑", sans-serif;
+}
+
+.search-item img {
+  width: 100%;
+  height: auto;
+  max-height: 120px;
+  object-fit: cover;
+  border-radius: 8px;
+  transition: transform 0.2s ease;
+}
+
+.search-item:hover img {
+  transform: scale(1.05);
+}
+
+.search-item p {
+  margin-top: 8px;
+  font-weight: bold;
+  font-size: 14px;
+  color: #222;
+  word-break: break-word;
+}
+</style>
+
+
+<form method = "get" action = "{% url 'search' %}">
+    <input type = "text" name = "q" maxlength = "20" value = "{{ query }}" placeholder = "请输入关键词" required>
+    <label><input type = "radio" name = "category" value = "song" {% if category == 'song' %}checked{% endif %}> 搜歌曲</label>
+    <label><input type = "radio" name = "category" value = "singer" {% if category == 'singer' %}checked{% endif %}> 搜歌手</label>
+    <button type = "submit">search</button>
+</form>
+
+<p>搜索到 {{ total }} 条结果，用时 {{ elapsed }} 秒</p>
+
+<div class = "search-results">
+    {% for item in page_obj %}
+        <div class = "search-item">
+            <a href = "{% if category == 'song' %}{% url 'song-detail' item.name %}{% else %}{% url 'singer-detail' item.name %}{% endif %}">
+                {% if item.img %}
+                    <img src = "{{ item.img.url }}" alt = "{{ item.name }}">
+                {% endif %}
+                <p>{{ item.name }}</p>
+            </a>
+        </div>
+    {% empty %}
+        <p>没有相关内容</p>
+    {% endfor %}
+</div>
+
+<div>
+    {% if page_obj.has_previous %}
+        <a href = "?q={{ query }}&category={{ category }}&page=1">首页</a>
+        <a href = "?q={{ query }}&category={{ category }}&page={{ page_obj.previous_page_number }}">上一页</a>
+    {% endif %}
+
+    当前 {{ page_obj.number }} 页，共 {{ page_obj.paginator.num_pages }} 页
+
+    {% if page_obj.has_next %}
+        <a href = "?q={{ query }}&category={{ category }}&page={{ page_obj.next_page_number }}">下一页</a>
+        <a href = "?q={{ query }}&category={{ category }}&page={{ page_obj.paginator.num_pages }}">尾页</a>
+    {% endif %}
+</div>
+
+<div style = "text-align: center; margin-top: 50px;">
+    <a href = "{% url 'home' %}">回到主页</a>
+</div>
+
+<form method = "get">
+    <input type = "hidden" name = "q" value = "{{ query }}">
+    <input type = "hidden" name = "category" value = "{{ category }}">
+    jump to page <input type = "number" name = "page" min = "1" max = "{{ page_obj.paginator.num_pages }}">
+    <button type = "submit">jump</button>
+</form>

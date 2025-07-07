@@ -1,0 +1,68 @@
+{%load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>song list</title>
+    <style>
+        .song-grid {
+            display: flex;
+            flex-wrap: wrap;
+        }
+        .song-item {
+            width: 30%;
+            margin: 1%;
+            box-sizing: border-box;
+            text-align: center;
+        }
+        img {
+            width: 100px;
+            height: auto;
+        }
+    </style>
+    <link rel = "stylesheet" type = "text/css" href = "{% static 'prevent_ugly_hyberlink.css' %}">
+
+</head>
+<body>
+    <h1 style = "text-align: center;">song list</h1>
+    <div class = "song-grid">
+        {% for song in page_obj %}
+            <div class = "song-item">
+                <a href = "{% url 'song-detail' song.name %}">
+                    {% if song.img %}
+                        <img src = "{{ song.img.url }}" alt = "{{ song.name }}">
+                    {% endif %}
+                    <p>{{ song.name }}</p>
+                    <p>{{ song.singer.name }}</p>
+                </a>
+            </div>
+        {% endfor %}
+    </div>
+    <div style = "text-align:center;">
+        {% if page_obj.has_previous %}
+            <a href = "?page=1">首页</a>
+            <a href = "?page={{ page_obj.previous_page_number }}">上一页</a>
+        {% endif %}
+
+        {% for num in paginator.page_range %}
+            {% if num == page_obj.number %}
+                <strong>{{ num }}</strong>
+            {% else %}
+                <a href = "?page={{ num }}">{{ num }}</a>
+            {% endif %}
+        {% endfor %}
+
+        {% if page_obj.has_next %}
+            <a href = "?page={{ page_obj.next_page_number }}">下一页</a>
+            <a href = "?page={{ paginator.num_pages }}">尾页</a>
+        {% endif %}
+    </div>
+    <div style = "text-align: center; margin-top: 50px;">
+    <a href = "{% url 'home' %}">回到主页</a>
+    </div>
+    <form method = "get" style = "text-align:center; margin-top: 10px;">
+        jump to page <input type = "number" name = "page" min = "1" max = "{{ paginator.num_pages }}" required>
+        <button type = "submit">jump</button>
+    </form>
+</body>
+</html>
